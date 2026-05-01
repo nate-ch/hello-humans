@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hello, Overgrown Fetus</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    background: #000;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    overflow-x: hidden;
+  }
+  body {
+    background: linear-gradient(270deg, #1a0033, #003344, #330011, #002244, #220033);
+    background-size: 1000% 1000%;
+    animation: bgShift 30s ease infinite;
+  }
+  @keyframes bgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    text-align: center;
+    padding: 30px 10px;
+    backdrop-filter: blur(8px);
+    background: rgba(0,0,0,0.4);
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  header h1 {
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    background: linear-gradient(90deg, #ff00cc, #00ffe1, #ffee00, #ff00cc);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shine 6s linear infinite;
+    letter-spacing: 2px;
+  }
+  @keyframes shine {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+  header p {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    padding: 30px;
+  }
+
+  .card {
+    position: relative;
+    padding: 22px 18px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: conic-gradient(from 0deg, #ff00cc, #00ffe1, #ffee00, #ff00cc);
+    z-index: -1;
+    filter: blur(15px);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .card:hover {
+    transform: translateY(-6px) scale(1.04) rotate(-0.5deg);
+    box-shadow: 0 12px 40px rgba(0, 255, 225, 0.3);
+  }
+  .card:hover::before { opacity: 0.7; }
+
+  .card span {
+    font-size: 1.05rem;
+    font-weight: bold;
+    line-height: 1.4;
+  }
+
+  /* Animation pool */
+  .a-bounce  { animation: bounce 2.4s ease-in-out infinite; }
+  .a-pulse   { animation: pulse 2s ease-in-out infinite; }
+  .a-wobble  { animation: wobble 3s ease-in-out infinite; }
+  .a-float   { animation: float 4s ease-in-out infinite; }
+  .a-spin    { animation: spin 8s linear infinite; }
+  .a-flicker { animation: flicker 3s linear infinite; }
+  .a-shake   { animation: shake 2.5s ease-in-out infinite; }
+  .a-rgb     { animation: rgb 4s linear infinite; }
+  .a-zoom    { animation: zoom 3s ease-in-out infinite; }
+  .a-slide   { animation: slide 4s ease-in-out infinite; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(3deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-8px) rotate(1deg); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.4; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-4px); }
+    75%      { transform: translateX(4px); }
+  }
+  @keyframes rgb {
+    0%   { color: #ff5555; }
+    33%  { color: #55ff77; }
+    66%  { color: #5599ff; }
+    100% { color: #ff5555; }
+  }
+  @keyframes zoom {
+    0%, 100% { letter-spacing: 1px; }
+    50%      { letter-spacing: 6px; }
+  }
+  @keyframes slide {
+    0%, 100% { transform: translateX(-6px); }
+    50%      { transform: translateX(6px); }
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+
+  /* Floating background blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    z-index: -1;
+    animation: drift 20s ease-in-out infinite;
+  }
+  .blob.b1 { width: 300px; height: 300px; background: #ff00cc; top: 10%; left: 5%; }
+  .blob.b2 { width: 400px; height: 400px; background: #00ffe1; top: 50%; right: 5%; animation-delay: -7s; }
+  .blob.b3 { width: 250px; height: 250px; background: #ffee00; bottom: 5%; left: 40%; animation-delay: -14s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(60px, -40px) scale(1.1); }
+    66%      { transform: translate(-50px, 40px) scale(0.95); }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<header>
+  <h1>100 Ways to Say Hi to a Human</h1>
+  <p>hover the cards :: click for chaos</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>made with too much caffeine and questionable taste</footer>
+
+<script>
+  const greetings = [
+    "Hello, overgrown fetus",
+    "Hello, human",
+    "Hello, sentient meatball",
+    "Hello, talking ape",
+    "Hello, soup-powered skeleton",
+    "Hello, evolved bacteria",
+    "Hello, carbon-based blob",
+    "Hello, opinion-having mammal",
+    "Hello, anxious primate",
+    "Hello, walking water sack",
+    "Hello, slightly upgraded monkey",
+    "Hello, flesh prison occupant",
+    "Hello, conscious calcium tube",
+    "Hello, bipedal disaster",
+    "Hello, dust with thoughts",
+    "Hello, bone marionette",
+    "Hello, chatty chimp",
+    "Hello, electrified jelly",
+    "Hello, cosmic accident",
+    "Hello, hairless gorilla",
+    "Hello, sentient tax form filler",
+    "Hello, naked mole rat with WiFi",
+    "Hello, glorified amoeba",
+    "Hello, breathing bag of mistakes",
+    "Hello, salt-flavored mammal",
+    "Hello, walking insurance liability",
+    "Hello, gravity victim",
+    "Hello, snack for bears",
+    "Hello, sleep-deprived ape",
+    "Hello, melodramatic primate",
+    "Hello, premium banana enjoyer",
+    "Hello, deluxe lab rat",
+    "Hello, cosmic dust influencer",
+    "Hello, oxygen consumer #7,000,000,001",
+    "Hello, beta-version Homo sapiens",
+    "Hello, fragile water balloon",
+    "Hello, philosophical sandwich",
+    "Hello, bipedal coffee filter",
+    "Hello, screaming flesh tube",
+    "Hello, ambulatory mortgage",
+    "Hello, fancier yeast",
+    "Hello, deluxe lichen",
+    "Hello, talking thumb",
+    "Hello, anxious blanket of cells",
+    "Hello, sad dolphin without water",
+    "Hello, sentient oatmeal",
+    "Hello, screaming meat",
+    "Hello, electric ham",
+    "Hello, sentient crouton",
+    "Hello, walking wifi receiver",
+    "Hello, premium dust sculpture",
+    "Hello, godlike potato",
+    "Hello, slightly clever pasta",
+    "Hello, opinion-having omelet",
+    "Hello, bipedal regret",
+    "Hello, cursed banana",
+    "Hello, gossiping mushroom",
+    "Hello, cosmic toddler",
+    "Hello, hairy cucumber",
+    "Hello, wandering thumbprint",
+    "Hello, ego with legs",
+    "Hello, screaming cucumber",
+    "Hello, sad jellyfish in shoes",
+    "Hello, gas-powered noodle",
+    "Hello, walking USB port",
+    "Hello, anxiety in a sweater",
+    "Hello, deluxe fungus",
+    "Hello, ambulatory mistake",
+    "Hello, stardust with debt",
+    "Hello, fragile soup",
+    "Hello, sleeping bag full of bones",
+    "Hello, sentient sponge",
+    "Hello, soft eldritch horror",
+    "Hello, chatty fossil-in-progress",
+    "Hello, walking algorithm",
+    "Hello, slightly improved squirrel",
+    "Hello, glorified houseplant",
+    "Hello, bipedal vibe",
+    "Hello, mildly cooked shrimp",
+    "Hello, anxious bagel",
+    "Hello, cosmic intern",
+    "Hello, fleshy NPC",
+    "Hello, premium flesh-suit",
+    "Hello, walking cautionary tale",
+    "Hello, evolution's draft",
+    "Hello, bipedal podcast",
+    "Hello, organic Roomba",
+    "Hello, slow-cooked monkey",
+    "Hello, philosophical kebab",
+    "Hello, hyperactive carbon",
+    "Hello, microwave-curious mammal",
+    "Hello, soft-shelled gremlin",
+    "Hello, ambulatory protein shake",
+    "Hello, opinion machine",
+    "Hello, tax-paying fish-descendant",
+    "Hello, sentient marshmallow",
+    "Hello, calcium scaffolding",
+    "Hello, walking question mark",
+    "Hello, fleshy server rack",
+    "Hello, cosmic lint",
+    "Hello, beautiful disaster"
+  ];
+
+  const animations = ['a-bounce','a-pulse','a-wobble','a-float','a-spin','a-flicker','a-shake','a-rgb','a-zoom','a-slide'];
+  const grid = document.getElementById('grid');
+
+  greetings.forEach((text, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const span = document.createElement('span');
+    span.className = animations[i % animations.length];
+    span.style.animationDelay = (Math.random() * -4) + 's';
+    span.textContent = text;
+    card.appendChild(span);
+    card.addEventListener('click', () => {
+      const newAnim = animations[Math.floor(Math.random() * animations.length)];
+      span.className = newAnim;
+      card.style.background = `hsla(${Math.random()*360}, 70%, 50%, 0.25)`;
+    });
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>
